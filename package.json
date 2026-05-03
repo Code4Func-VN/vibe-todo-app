@@ -1,0 +1,41 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "REST API todo app — Claude Code best practices reference",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc --project tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "NODE_ENV=test DB_PATH=:memory: node --import tsx/esm --test tests/todos.test.ts",
+    "test:watch": "NODE_ENV=test DB_PATH=:memory: node --import tsx/esm --test --watch tests/todos.test.ts",
+    "test:coverage": "NODE_ENV=test DB_PATH=:memory: node --import tsx/esm --test --experimental-test-coverage tests/todos.test.ts",
+    "lint": "biome check src tests",
+    "lint:fix": "biome check --write src tests",
+    "format": "biome format --write src tests",
+    "format:check": "biome format src tests",
+    "typecheck": "tsc --project tsconfig.check.json",
+    "ci": "npm run typecheck && npm run lint && npm test",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:report": "playwright show-report",
+    "e2e:headed": "playwright test --headed",
+    "e2e:slow": "SLOWMO=800 playwright test --headed",
+    "e2e:human": "SLOWMO=2000 playwright test --headed"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "@hono/swagger-ui": "^0.6.1",
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
