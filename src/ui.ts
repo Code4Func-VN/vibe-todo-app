@@ -54,14 +54,14 @@ export const UI_HTML = `<!DOCTYPE html>
     .todo-item:last-child { border-bottom: none; }
     .todo-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
     .todo-title { flex: 1; }
-    .todo-title.done { text-decoration: line-through; color: #86868b; }
+    .todo-title.done { text-decoration: line-through; color: #6e6e73; }
     .badge {
       padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 500;
     }
     .badge.high { background: #ffe5e5; color: #c41e1e; }
     .badge.medium { background: #fff4e5; color: #c47919; }
     .badge.low { background: #e5f3ff; color: #1e7ec4; }
-    .empty { text-align: center; color: #86868b; padding: 24px; }
+    .empty { text-align: center; color: #6e6e73; padding: 24px; }
   </style>
 </head>
 <body>
