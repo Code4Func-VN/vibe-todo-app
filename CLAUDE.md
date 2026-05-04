@@ -5,6 +5,7 @@
 1. [memory/active.md](memory/active.md) — đang ở đâu, next step
 2. [memory/decisions.md](memory/decisions.md) — ADRs bắt buộc, không override
 3. [.claude/rules/](.claude/rules/) — code-style.md, api-conventions.md, testing.md
+4. [DESIGN.md](DESIGN.md) — design baseline (tokens + rules), single source of truth cho UI
 
 Khi memory mâu thuẫn với code → **tin code**, sau đó update memory.
 
@@ -46,12 +47,17 @@ debug skill               → spawn @debug → fix → re-run
        ↓
 /git pr                   → create PR
        ↓
+[design-reviewer skill]   → screenshots → gh issues label "design" (khi UI có change)
+       ↓
+[@design-fixer agent]     → fix từng issue → branch + PR linked
+       ↓
 /memory                   → cập nhật memory bank
 ```
 
 ## Architecture
 
 ```
+DESIGN.md                 # Design baseline (Google Labs design.md format)
 requirements/
 ├── _template/            # Skeletons (raw_requirement, architecture, plan)
 ├── raw_requirement.md    # INPUT — yêu cầu khách (specs-writer enrich in-place)
@@ -73,22 +79,24 @@ memory/                   # Living project memory
 │   ├── code-style.md     # TS, functions, errors, SQL/DB, naming
 │   ├── api-conventions.md # REST, HTTP, ApiResponse, validation, headers
 │   └── testing.md        # node:test + Playwright
-├── skills/               # 6 capability skills (auto-route by description)
+├── skills/               # 7 capability skills (auto-route by description)
 │   ├── specs-writer/
 │   ├── planning/
 │   ├── system-design/
 │   ├── migration/
 │   ├── debug/
-│   └── code-review/
+│   ├── code-review/
+│   └── design-reviewer/  # Pixel-level UI audit → GitHub issues
 ├── commands/             # 4 user-triggered slash commands
 │   ├── git.md
 │   ├── deploy.md
 │   ├── e2e.md
 │   └── memory.md
-├── agents/               # 3 sub-agents (spawned by skills)
+├── agents/               # 4 sub-agents (spawned by skills/user)
 │   ├── sec-review.md
 │   ├── code-review.md
-│   └── debug.md
+│   ├── debug.md
+│   └── design-fixer.md   # Fix design issue → PR
 └── hooks/                # PreToolUse, PostToolUse, Stop
 ```
 
@@ -108,7 +116,7 @@ npm run e2e:slow      # SLOWMO=800 + headed (demo)
 npm run e2e:human     # SLOWMO=2000 + headed (default cho /e2e)
 ```
 
-## 6 Skills (auto-route khi context match)
+## 7 Skills (auto-route khi context match)
 
 | Skill | Khi nào auto-load | Input → Output |
 |-------|-------------------|----------------|
@@ -118,6 +126,7 @@ npm run e2e:human     # SLOWMO=2000 + headed (default cho /e2e)
 | `migration` | Edit `src/db/`, "thêm column / đổi schema" | spawns `@schema-designer` mentally — tự code |
 | `debug` | Test fail, "fix bug / lỗi" | spawns `@debug` |
 | `code-review` | Trước commit, "review code" | spawns `@sec-review` + `@code-review` parallel |
+| `design-reviewer` | "review design / audit UI", `src/ui.ts` thay đổi nhiều | screenshots × 3 viewports → `gh issue` label `design` (per finding) |
 
 ## 4 Commands (explicit user trigger)
 
@@ -128,13 +137,14 @@ npm run e2e:human     # SLOWMO=2000 + headed (default cho /e2e)
 | `/e2e [FLOW-XXX]` | Playwright Chromium — DEFAULT mở browser thật + SLOWMO 2000ms (xem được). `--headless` cho CI |
 | `/memory` | Cập nhật memory bank cuối session |
 
-## 3 Sub-agents (spawned by skills)
+## 4 Sub-agents (spawned by skills/user)
 
 | Agent | Spawned by | Role |
 |-------|-----------|------|
 | `sec-review` | code-review skill | Security audit (SQL injection, validation, secrets) |
 | `code-review` | code-review skill | Quality + API design review |
 | `debug` | debug skill, /e2e | Root cause investigation methodology |
+| `design-fixer` | user (per design issue) | Fix 1 design issue theo `DESIGN.md` → branch + PR linked issue |
 
 ## Coding rules
 
