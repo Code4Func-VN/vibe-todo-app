@@ -69,8 +69,8 @@ export const UI_HTML = `<!DOCTYPE html>
 
   <div class="card">
     <div class="form-row">
-      <label>Tên việc *
-        <input type="text" data-testid="title-input" placeholder="Việc cần làm..." />
+      <label>Tên việc <span aria-hidden="true">*</span>
+        <input type="text" data-testid="title-input" placeholder="Việc cần làm..." required aria-required="true" />
       </label>
       <label>Mô tả thêm (tùy chọn)
         <textarea data-testid="desc-input" placeholder="Ghi chú thêm..."></textarea>
