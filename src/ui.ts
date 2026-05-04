@@ -38,7 +38,7 @@ export const UI_HTML = `<!DOCTYPE html>
       cursor: pointer; font-weight: 500;
     }
     button:hover { background: #0077ed; }
-    button.delete { background: #ff3b30; padding: 6px 12px; font-size: 13px; }
+    button.delete { background: #ff3b30; padding: 12px 16px; font-size: 13px; min-height: 44px; }
     button.delete:hover { background: #ff453a; }
     .error {
       color: #ff3b30; background: #fff1f0; padding: 10px 12px;
