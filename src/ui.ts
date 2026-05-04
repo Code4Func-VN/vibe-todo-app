@@ -70,6 +70,9 @@ export const UI_HTML = `<!DOCTYPE html>
     .badge.medium { background: #fff4e5; color: #c47919; }
     .badge.low { background: #e5f3ff; color: #1e7ec4; }
     .empty { text-align: center; color: #6e6e73; padding: 24px; }
+    @media (max-width: 480px) {
+      body { padding: 0 12px; margin: 16px auto; }
+    }
   </style>
 </head>
 <body>
