@@ -50,9 +50,17 @@ export const UI_HTML = `<!DOCTYPE html>
     .todo-item {
       display: flex; align-items: center; gap: 12px;
       padding: 12px; border-bottom: 1px solid #e5e5ea;
+      min-height: 44px;
     }
     .todo-item:last-child { border-bottom: none; }
-    .todo-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+    .todo-item-toggle {
+      display: flex; align-items: center; gap: 12px;
+      flex: 1; min-height: 44px; cursor: pointer;
+      font-weight: 400;
+    }
+    .todo-item input[type="checkbox"] {
+      width: 18px; height: 18px; min-height: 0; cursor: pointer; flex: none;
+    }
     .todo-title { flex: 1; }
     .todo-title.done { text-decoration: line-through; color: #6e6e73; }
     .badge {
@@ -164,6 +172,10 @@ function renderTodos(todos) {
     title.dataset.testid = 'todo-title';
     title.textContent = todo.title;
 
+    const toggle = document.createElement('label');
+    toggle.className = 'todo-item-toggle';
+    toggle.append(cb, title);
+
     const badge = document.createElement('span');
     badge.className = 'badge ' + todo.priority;
     badge.dataset.testid = 'todo-priority';
@@ -175,7 +187,7 @@ function renderTodos(todos) {
     del.textContent = 'Xóa';
     del.addEventListener('click', () => deleteTodo(todo.id));
 
-    item.append(cb, title, badge, del);
+    item.append(toggle, badge, del);
     todoList.appendChild(item);
   }
 }
