@@ -11,7 +11,7 @@ colors:
   danger: "#ff3b30"
   danger-hover: "#ff453a"
   ink: "#1d1d1f"
-  ink-muted: "#86868b"
+  ink-muted: "#6e6e73"
   surface: "#ffffff"
   surface-base: "#f5f5f7"
   border: "#d2d2d7"
@@ -81,10 +81,10 @@ components:
     backgroundHover: "{colors.danger-hover}"
     color: "{colors.surface}"
     radius: "{rounded.md}"
-    paddingY: "{spacing.sm}"
-    paddingX: "{spacing.md}"
+    paddingY: "{spacing.md}"
+    paddingX: "{spacing.lg}"
     typography: "{typography.caption}"
-    minTouchTarget: 32px
+    minTouchTarget: 44px
   input:
     background: "{colors.surface}"
     border: "1px solid {colors.border}"
@@ -140,9 +140,10 @@ Palette neo trên 3 nhóm:
 - **Cảnh báo (`danger` `#ff3b30`)**: đỏ hệ thống Apple, dùng cho destructive
   ("Xóa") và error message. Không dùng làm primary action, không dùng làm
   decoration.
-- **Trung tính (`ink` `#1d1d1f`, `ink-muted` `#86868b`, `surface-base` `#f5f5f7`)**:
+- **Trung tính (`ink` `#1d1d1f`, `ink-muted` `#6e6e73`, `surface-base` `#f5f5f7`)**:
   3 sắc xám lạnh xây toàn bộ layout. `ink` cho text chính, `ink-muted` cho
-  metadata/disabled, `surface-base` cho nền page (không phải trắng tinh).
+  metadata/disabled (đạt WCAG AA 4.5:1 trên surface trắng), `surface-base`
+  cho nền page (không phải trắng tinh).
 
 ### Badge palette (priority)
 
@@ -210,9 +211,10 @@ spacing như `10px`, `15px`, `18px` — sẽ phá rhythm.
 
 ### Touch target
 
-- Mọi target tương tác ≥44×44px ở mobile (HIG guideline).
-- Checkbox 18×18 trong list được bao bởi clickable row — vẫn đạt 44px effective.
-- Button danger nhỏ (32px height) chỉ dùng trong list item, không standalone.
+- Mọi target tương tác ≥44×44px ở mobile (HIG guideline). Áp dụng cho cả
+  button danger trong list — không có exception.
+- Checkbox 18×18 trong list được bao bởi clickable row (label wrapping) —
+  vẫn đạt 44px effective.
 
 ### Responsive breakpoints
 
