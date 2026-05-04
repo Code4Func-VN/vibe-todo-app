@@ -25,13 +25,14 @@ export const UI_HTML = `<!DOCTYPE html>
     label { font-weight: 500; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
     input, textarea, select, button {
       font: inherit;
-      padding: 10px 12px;
+      padding: 12px;
       border: 1px solid #d2d2d7;
       border-radius: 8px;
       background: white;
       width: 100%;
+      min-height: 44px;
     }
-    textarea { min-height: 60px; resize: vertical; }
+    textarea { min-height: 80px; resize: vertical; }
     button {
       background: #0071e3; color: white; border: none;
       cursor: pointer; font-weight: 500;
