@@ -1,6 +1,6 @@
 # Vibe Todo App
 
-App quản lý việc cần làm — đồng thời là **reference implementation** cho quy trình **vibe coding** với Claude Code: skills + commands + sub-agents + memory bank + hooks.
+App quản lý việc cần làm — đồng thời là **reference implementation** cho quy trình **vibe coding** với Claude Code: skills + commands + sub-agents + memory bank + hooks + design baseline.
 
 Ưu tiên dùng project này để học **quy trình** (yêu cầu khách → thiết kế → kế hoạch → code → verify), không chỉ học code.
 
@@ -133,6 +133,27 @@ Gõ slash command:
 
 Fail → `debug` skill auto-trigger → spawn `@debug` agent investigate → fix → re-run.
 
+## Bước 6.5 — Design review (khi UI thay đổi)
+
+Khi `src/ui.ts` (hoặc bất kỳ file UI nào) thay đổi nhiều, hoặc thấy "trông sai sai" trên browser, nói:
+
+> *"review design"* hoặc *"audit UI"*
+
+→ **`design-reviewer` skill** auto-load.
+
+Pipeline 5 phase:
+1. **Preflight** — check [DESIGN.md](DESIGN.md), `gh` auth, server health
+2. **Crawl** — Playwright screenshot tất cả routes × 3 viewports (375/768/1440) × 3 states (empty/with-data/error). Output `.design-review/shots/`
+3. **Analyze** — đối chiếu mỗi screenshot với DESIGN.md tokens + rubric 7-category (`tokens / hierarchy / spacing / contrast / touch-target / state / responsive`)
+4. **Report findings** — mỗi finding kèm severity + file:line + suggested fix
+5. **Tạo GitHub issues** — 1 finding = 1 issue, label `design` + `severity-{critical|major|minor|nit}`
+
+Sau khi có issues, fix qua **`@design-fixer`** sub-agent:
+
+> *"fix design issue #5"* — agent đọc issue, reproduce trên local, fix theo DESIGN.md, chạy e2e + re-screenshot verify, push branch + PR linked.
+
+⚠️ **Quy tắc cứng**: `@design-fixer` KHÔNG đụng `DESIGN.md`. Nếu issue yêu cầu đổi token (eg contrast fail), user phải sửa DESIGN.md trước rồi mới spawn fixer.
+
 ## Bước 7 — Commit
 
 Gõ:
@@ -241,6 +262,8 @@ curl -X DELETE http://localhost:4000/todos/1
 
 ```
 vibe-todo-app/
+├── DESIGN.md                 # Design baseline — Google Labs design.md format
+│                             # (tokens + rules cho colors/typography/spacing/...)
 ├── requirements/             # Yêu cầu + thiết kế + plan (3 file derived từ raw)
 │   ├── _template/            # Skeletons để reset
 │   ├── raw_requirement.md    # Yêu cầu khách (ngôn ngữ khách)
@@ -265,22 +288,24 @@ vibe-todo-app/
 │   │   ├── code-style.md     # TS, functions, errors, SQL/DB, naming
 │   │   ├── api-conventions.md # REST, HTTP, ApiResponse, validation
 │   │   └── testing.md        # node:test + Playwright
-│   ├── skills/               # 6 capability skills (auto-route)
+│   ├── skills/               # 7 capability skills (auto-route)
 │   │   ├── specs-writer/
 │   │   ├── system-design/
 │   │   ├── planning/
 │   │   ├── migration/
 │   │   ├── debug/
-│   │   └── code-review/
+│   │   ├── code-review/
+│   │   └── design-reviewer/  # Pixel-level UI audit → gh issues
 │   ├── commands/             # 4 user-triggered slash commands
 │   │   ├── git.md
 │   │   ├── deploy.md
 │   │   ├── e2e.md
 │   │   └── memory.md
-│   ├── agents/               # 3 sub-agents
+│   ├── agents/               # 4 sub-agents
 │   │   ├── sec-review.md
 │   │   ├── code-review.md
-│   │   └── debug.md
+│   │   ├── debug.md
+│   │   └── design-fixer.md   # Fix 1 design issue → branch + PR linked
 │   └── hooks/                # PreToolUse, PostToolUse, Stop
 └── CLAUDE.md                 # Hướng dẫn cho Claude (đọc đầu mỗi session)
 ```
@@ -296,7 +321,7 @@ vibe-todo-app/
 | `/e2e` | `[FLOW-XXX][--headless\|--slow\|--fast]` | Playwright Chromium — DEFAULT = browser hiện + human pace |
 | `/memory` | — | Update memory bank cuối session |
 
-# 6 Skills (auto-load khi context match)
+# 7 Skills (auto-load khi context match)
 
 | Skill | Trigger | Output |
 |-------|---------|--------|
@@ -306,14 +331,16 @@ vibe-todo-app/
 | `migration` | "thêm column / đổi schema" | Update `src/db/` + types + tests |
 | `debug` | Test fail, "fix bug" | Spawn `@debug` agent investigate |
 | `code-review` | "review", trước commit | Spawn `@sec-review` + `@code-review` |
+| `design-reviewer` | "review design / audit UI", `src/ui.ts` đổi nhiều | Screenshots × 3 viewports → `gh issue` label `design` |
 
-# 3 Sub-agents (spawned by skills, không invoke trực tiếp)
+# 4 Sub-agents (spawned by skills/user)
 
 | Agent | Vai trò |
 |-------|---------|
 | `sec-review` | Security audit |
 | `code-review` | Quality + API design review |
 | `debug` | Root cause investigation methodology |
+| `design-fixer` | Fix 1 design issue (đọc gh issue → reproduce → fix theo DESIGN.md → e2e → PR linked) |
 
 ---
 
