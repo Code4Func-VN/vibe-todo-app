@@ -72,6 +72,8 @@ export const UI_HTML = `<!DOCTYPE html>
     .empty { text-align: center; color: #6e6e73; padding: 24px; }
     @media (max-width: 480px) {
       body { padding: 0 12px; margin: 16px auto; }
+      .filters { flex-direction: column; }
+      .filters > div { min-width: 0; }
     }
   </style>
 </head>
