@@ -38,7 +38,7 @@ export const UI_HTML = `<!DOCTYPE html>
       cursor: pointer; font-weight: 500;
     }
     button:hover { background: #0077ed; }
-    button.delete { background: #ff3b30; padding: 12px 16px; font-size: 13px; min-height: 44px; }
+    button.delete { background: #ff3b30; padding: 12px 16px; font-size: 13px; min-height: 44px; width: auto; flex: none; }
     button.delete:hover { background: #ff453a; }
     .error {
       color: #ff3b30; background: #fff1f0; padding: 10px 12px;
@@ -54,7 +54,7 @@ export const UI_HTML = `<!DOCTYPE html>
     }
     .todo-item:last-child { border-bottom: none; }
     .todo-item-toggle {
-      display: flex; align-items: center; gap: 12px;
+      display: flex; flex-direction: row; align-items: center; gap: 12px;
       flex: 1; min-height: 44px; cursor: pointer;
       font-weight: 400;
     }
@@ -82,13 +82,13 @@ export const UI_HTML = `<!DOCTYPE html>
 
   <div class="card">
     <div class="form-row">
-      <label>Tên việc <span aria-hidden="true">*</span>
+      <label><span class="label-text">Tên việc <span aria-hidden="true">*</span></span>
         <input type="text" data-testid="title-input" placeholder="Việc cần làm..." required aria-required="true" />
       </label>
-      <label>Mô tả thêm (tùy chọn)
+      <label><span class="label-text">Mô tả thêm (tùy chọn)</span>
         <textarea data-testid="desc-input" placeholder="Ghi chú thêm..."></textarea>
       </label>
-      <label>Mức ưu tiên
+      <label><span class="label-text">Mức ưu tiên</span>
         <select data-testid="priority-select">
           <option value="low">Thấp</option>
           <option value="medium" selected>Vừa</option>
@@ -103,7 +103,7 @@ export const UI_HTML = `<!DOCTYPE html>
   <div class="card">
     <div class="filters">
       <div>
-        <label>Trạng thái
+        <label><span class="label-text">Trạng thái</span>
           <select data-testid="filter-completed">
             <option value="">Tất cả</option>
             <option value="false">Chưa xong</option>
@@ -112,7 +112,7 @@ export const UI_HTML = `<!DOCTYPE html>
         </label>
       </div>
       <div>
-        <label>Mức ưu tiên
+        <label><span class="label-text">Mức ưu tiên</span>
           <select data-testid="filter-priority">
             <option value="">Tất cả</option>
             <option value="high">Cao</option>
