@@ -22,13 +22,14 @@ export const UI_HTML = `<!DOCTYPE html>
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .form-row { display: flex; flex-direction: column; gap: 12px; }
-    label { font-weight: 500; font-size: 14px; }
+    label { font-weight: 500; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
     input, textarea, select, button {
       font: inherit;
       padding: 10px 12px;
       border: 1px solid #d2d2d7;
       border-radius: 8px;
       background: white;
+      width: 100%;
     }
     textarea { min-height: 60px; resize: vertical; }
     button {
